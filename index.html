@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三義木雕 AI 藝術殿堂 | 職人工藝與科技的結合</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Lucide 圖標庫 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@300;400;700&display=swap');
+        
+        :root {
+            --wood-dark: #3e2723;
+            --gold: #b08d57;
+            --cream: #fdfaf1;
+        }
+
+        body { 
+            font-family: 'Noto Sans TC', sans-serif; 
+            background-color: var(--cream); 
+            color: var(--wood-dark);
+            scroll-behavior: smooth;
+        }
+        
+        .serif { font-family: 'Noto Serif TC', serif; }
+        
+        .bg-wood { background-color: var(--wood-dark); }
+        .text-gold { color: var(--gold); }
+        .border-gold { border-color: var(--gold); }
+        .bg-gold { background-color: var(--gold); }
+
+        /* 動畫效果 */
+        .fade-in { animation: fadeIn 1s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .journey-line::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: repeating-linear-gradient(to right, #b08d57 0, #b08d57 10px, transparent 10px, transparent 20px);
+            z-index: 0;
+        }
+
+        @media (max-width: 768px) {
+            .journey-line::before { display: none; }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- 導航列 -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold serif text-stone-800 flex items-center gap-2">
+                <i data-lucide="mountain" class="text-gold"></i>
+                三義木雕 <span class="text-gold">AI</span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="#hero" class="hover:text-gold transition">首頁</a>
+                <a href="#journey" class="hover:text-gold transition">製作實錄</a>
+                <a href="#gallery" class="hover:text-gold transition">精品館</a>
+                <a href="#ai-service" class="hover:text-gold transition">AI 轉型</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="hidden sm:block text-stone-600 hover:text-gold transition">登入</button>
+                <button class="bg-wood text-white px-6 py-2 rounded-full hover:shadow-lg transition transform hover:-translate-y-1">預約諮詢</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative h-screen flex items-center justify-center bg-stone-900 text-white">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover opacity-50" alt="三義木雕工作室背景">
+        </div>
+        <div class="relative z-10 text-center px-4 fade-in">
+            <span class="inline-block px-4 py-1 border border-gold text-gold rounded-full mb-6 tracking-widest text-sm">TRADITION x TECHNOLOGY</span>
+            <h1 class="text-5xl md:text-7xl serif mb-6">匠心獨運，AI 導賞</h1>
+            <p class="text-xl md:text-2xl font-light mb-10 max-w-3xl mx-auto leading-relaxed">
+                賦予枯木不朽靈魂，透過智慧科技，重塑三義工藝的數位傳奇。
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#gallery" class="bg-gold text-white px-10 py-4 rounded-md font-bold hover:bg-opacity-90 transition shadow-xl">探索典藏作品</a>
+                <a href="#journey" class="bg-white/10 backdrop-blur-sm border border-white text-white px-10 py-4 rounded-md font-bold hover:bg-white hover:text-stone-900 transition">觀看職人實錄</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="text-white opacity-50"></i>
+        </div>
+    </section>
+
+    <!-- 製作實錄 (Journey) -->
+    <section id="journey" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl serif mb-4 text-stone-800">職人的時間隧道</h2>
+                <div class="h-1 w-20 bg-gold mx-auto mb-6"></div>
+                <p class="text-stone-500 max-w-2xl mx-auto">每一件雕刻品都經歷了漫長的等待與磨練，我們透過 AI 將這些隱藏的汗水透明化。</p>
+            </div>
+            
+            <div class="relative flex flex-col md:flex-row justify-between items-start gap-12 journey-line">
+                <!-- Step 1 -->
+                <div class="flex-1 text-center group z-10">
+                    <div class="w-20 h-20 bg-cream rounded-full border-2 border-gold flex items-center justify-center mx-auto mb-6 group-hover:bg-gold group-hover:text-white transition duration-500 shadow-md">
+                        <i data-lucide="tree-pine" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">1. 嚴選原木</h3>
+                    <p class="text-stone-500 text-sm px-4">AI 掃描木材密度與含水量，確保每一塊原木都具備傳世潛力。</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex-1 text-center group z-10">
+                    <div class="w-20 h-20 bg-cream rounded-full border-2 border-gold flex items-center justify-center mx-auto mb-6 group-hover:bg-gold group-hover:text-white transition duration-500 shadow-md">
+                        <i data-lucide="axe" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">2. 雛形開粗</h3>
+                    <p class="text-stone-500 text-sm px-4">根據 AI 生成的比例模型，師傅精準定下第一刀的深度。</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex-1 text-center group z-10">
+                    <div class="w-20 h-20 bg-cream rounded-full border-2 border-gold flex items-center justify-center mx-auto mb-6 group-hover:bg-gold group-hover:text-white transition duration-500 shadow-md">
+                        <i data-lucide="pen-tool" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">3. 靈魂細雕</h3>
+                    <p class="text-stone-500 text-sm px-4">職人投入千小時手工微雕，錄製 ASMR 工藝聲響紀錄。</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="flex-1 text-center group z-10">
+                    <div class="w-20 h-20 bg-cream rounded-full border-2 border-gold flex items-center justify-center mx-auto mb-6 group-hover:bg-gold group-hover:text-white transition duration-500 shadow-md">
+                        <i data-lucide="sparkles" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">4. 拋光潤飾</h3>
+                    <p class="text-stone-500 text-sm px-4">多層次打磨與天然上漆，喚醒隱藏在木紋中的自然光澤。</p>
+                </div>
+                <!-- Step 5 -->
+                <div class="flex-1 text-center group z-10">
+                    <div class="w-20 h-20 bg-cream rounded-full border-2 border-gold flex items-center justify-center mx-auto mb-6 group-hover:bg-gold group-hover:text-white transition duration-500 shadow-md">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">5. 數位驗證</h3>
+                    <p class="text-stone-500 text-sm px-4">建立專屬數位 ID 與木紋指紋，確保每件作品均為唯一正品。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 精品館 (Gallery) -->
+    <section id="gallery" class="py-32 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="text-4xl serif mb-4">典藏精品</h2>
+                    <p class="text-stone-500">結合自然紋理與藝術家情感的巔峰之作</p>
+                </div>
+                <div class="flex gap-4">
+                    <button class="px-6 py-2 bg-white border border-stone-200 rounded hover:border-gold hover:text-gold transition">所有作品</button>
+                    <button class="px-6 py-2 bg-white border border-stone-200 rounded hover:border-gold hover:text-gold transition">大師系列</button>
+                    <button class="px-6 py-2 bg-white border border-stone-200 rounded hover:border-gold hover:text-gold transition">現代簡約</button>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- 作品 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-2xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="relative h-96 overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="彌勒佛木雕">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-4">
+                            <button class="p-3 bg-white rounded-full text-stone-800 hover:bg-gold hover:text-white transition"><i data-lucide="eye"></i></button>
+                            <button class="p-3 bg-white rounded-full text-stone-800 hover:bg-gold hover:text-white transition"><i data-lucide="shopping-cart"></i></button>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-gold text-white text-xs px-3 py-1 rounded">名師推薦</div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-2xl font-bold mb-2">禪心圓滿 - 台灣肖楠</h3>
+                        <p class="text-stone-400 text-sm mb-6">質地堅硬，香氣濃郁，象徵福氣如海、財源廣進。</p>
+                        <div class="flex justify-center items-center gap-4">
+                            <span class="text-xl font-bold text-gold">NT$ 188,000</span>
+                            <button class="text-stone-400 hover:text-gold flex items-center gap-1 text-sm"><i data-lucide="box" class="w-4 h-4"></i> AR 虛擬擺放</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-2xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="relative h-96 overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="現代藝術木雕">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-4">
+                            <button class="p-3 bg-white rounded-full text-stone-800 hover:bg-gold hover:text-white transition"><i data-lucide="eye"></i></button>
+                            <button class="p-3 bg-white rounded-full text-stone-800 hover:bg-gold hover:text-white transition"><i data-lucide="shopping-cart"></i></button>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-wood/80 text-white text-xs px-3 py-1 rounded">現代抽象</div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-2xl font-bold mb-2">流動之聲 - 老樟木</h3>
+                        <p class="text-stone-400 text-sm mb-6">極簡曲線設計，適合現代居家空間，散發淡淡樟木清香。</p>
+                        <div class="flex justify-center items-center gap-4">
+                            <span class="text-xl font-bold text-gold">NT$ 56,000</span>
+                            <button class="text-stone-400 hover:text-gold flex items-center gap-1 text-sm"><i data-lucide="box" class="w-4 h-4"></i> AR 虛擬擺放</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-2xl transition duration-500 transform hover:-translate-y-2">
+                    <div class="relative h-96 overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1610444583731-971759547f4f?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="山水屏風">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-4">
+                            <button class="p-3 bg-white rounded-full text-stone-800 hover:bg-gold hover:text-white transition"><i data-lucide="eye"></i></button>
+                            <button class="p-3 bg-white rounded-full text-stone-800 hover:bg-gold hover:text-white transition"><i data-lucide="shopping-cart"></i></button>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-gold text-white text-xs px-3 py-1 rounded">年度大作</div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="text-2xl font-bold mb-2">千山暮雪 - 台灣紅檜</h3>
+                        <p class="text-stone-400 text-sm mb-6">細緻浮雕工法，重現山巒層疊之美，值得世代相傳。</p>
+                        <div class="flex justify-center items-center gap-4">
+                            <span class="text-xl font-bold text-gold">NT$ 420,000</span>
+                            <button class="text-stone-400 hover:text-gold flex items-center gap-1 text-sm"><i data-lucide="box" class="w-4 h-4"></i> AR 虛擬擺放</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI 轉型特色 (AI Services) -->
+    <section id="ai-service" class="py-32 bg-wood text-white relative overflow-hidden">
+        <div class="absolute -right-20 -bottom-20 opacity-10">
+            <i data-lucide="cpu" class="w-96 h-96"></i>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl serif mb-4 text-gold">AI 數位賦能服務</h2>
+                <p class="text-stone-300">我們不只賣木雕，更提供您專業的藝術收藏建議</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-16">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-xl flex items-center justify-center mx-auto mb-8 border border-white/20">
+                        <i data-lucide="compass" class="text-gold w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">AI 風水與擺設建議</h3>
+                    <p class="text-stone-400 leading-relaxed">
+                        只要上傳您家中的照片，AI 藝術顧問會自動分析採光與空間，推薦最能提升家運的作品及擺放位置。
+                    </p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-xl flex items-center justify-center mx-auto mb-8 border border-white/20">
+                        <i data-lucide="scan-eye" class="text-gold w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">數位木紋指紋系統</h3>
+                    <p class="text-stone-400 leading-relaxed">
+                        利用高清影像識別技術，將每件作品的獨特木紋轉化為數位指紋，讓每一件藝術品都擁有永恆的真偽證明。
+                    </p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-xl flex items-center justify-center mx-auto mb-8 border border-white/20">
+                        <i data-lucide="layers" class="text-gold w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">3D 協作客製化</h3>
+                    <p class="text-stone-400 leading-relaxed">
+                        與 AI 共同勾勒您的想像。輸入關鍵字，AI 瞬間生成三維模型，供師傅參考雕琢，實現心中完美的客製。
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-24 p-12 bg-white/5 border border-white/10 rounded-3xl text-center">
+                <h4 class="text-2xl serif text-gold mb-6">想了解您的空間適合哪種作品嗎？</h4>
+                <button class="bg-gold text-white px-12 py-4 rounded-full font-bold hover:scale-105 transition shadow-lg">立即啟動 AI 虛擬顧問</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部 (Footer) -->
+    <footer class="bg-stone-900 text-stone-500 py-20 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-20">
+            <div class="md:col-span-2">
+                <div class="text-3xl font-bold serif text-white mb-6">三義木雕 <span class="text-gold">AI</span></div>
+                <p class="max-w-md mb-8 leading-relaxed">
+                    三義木雕街最具代表性的數位門戶，致力於傳承職人靈魂，並透過智慧科技讓木雕藝術融入現代生活。
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-gold hover:text-white transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-gold hover:text-white transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-gold hover:text-white transition"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6">探索目錄</h4>
+                <ul class="space-y-4">
+                    <li><a href="#" class="hover:text-gold transition">大師作品系列</a></li>
+                    <li><a href="#" class="hover:text-gold transition">現代居家裝飾</a></li>
+                    <li><a href="#" class="hover:text-gold transition">宗教神像藝術</a></li>
+                    <li><a href="#" class="hover:text-gold transition">客製化諮詢</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6">聯絡資訊</h4>
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-gold"></i> 苗栗縣三義鄉木雕街 88 號</li>
+                    <li class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-gold"></i> (037) 876-543</li>
+                    <li class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 text-gold"></i> service@sanyiaicraft.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+            <p>© 2026 三義木雕 AI 藝術殿堂. All Rights Reserved.</p>
+            <div class="flex gap-8">
+                <a href="#" class="hover:text-white transition">隱私權政策</a>
+                <a href="#" class="hover:text-white transition">服務條款</a>
+                <a href="#" class="hover:text-white transition">木雕保養手冊</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI 聊天小助手 -->
+    <div id="ai-widget" class="fixed bottom-8 right-8 z-[100]">
+        <button onclick="toggleChat()" class="bg-gold w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-white hover:scale-110 transition relative group">
+            <i data-lucide="message-square"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full animate-ping"></span>
+            <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full"></span>
+            <!-- Tooltip -->
+            <div class="absolute right-20 bg-white text-stone-800 px-4 py-2 rounded-lg shadow-xl text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition pointer-events-none border border-stone-100">
+                AI 顧問在線中，歡迎諮詢！
+            </div>
+        </button>
+        
+        <div id="chat-window" class="hidden absolute bottom-20 right-0 w-96 bg-white shadow-2xl rounded-2xl border border-stone-200 overflow-hidden flex flex-col scale-in">
+            <div class="bg-wood p-6 text-white flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gold rounded-full flex items-center justify-center shadow-inner">
+                        <i data-lucide="bot" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-sm">AI 藝術諮詢專家</div>
+                        <div class="text-[10px] opacity-60 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 bg-green-400 rounded-full"></span> 隨時在線
+                        </div>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="hover:bg-white/10 p-1 rounded-full transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            
+            <div class="h-80 p-6 overflow-y-auto text-sm space-y-6 bg-stone-50" id="chat-content">
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 bg-stone-200 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="bot" class="w-4 h-4 text-stone-600"></i>
+                    </div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-stone-700 border border-stone-100">
+                        您好！我是您的三義木雕智慧導賞員。
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 bg-stone-200 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="bot" class="w-4 h-4 text-stone-600"></i>
+                    </div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm text-stone-700 border border-stone-100">
+                        您可以詢問我關於：<br>
+                        1. 肖楠與檜木的區別？<br>
+                        2. 玄關適合放什麼題材的作品？<br>
+                        3. 目前有哪些大師正在創作中？
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 bg-white border-t border-stone-100 flex items-center gap-3">
+                <button class="text-stone-400 hover:text-gold transition"><i data-lucide="image"></i></button>
+                <input type="text" placeholder="請輸入您的問題..." class="flex-1 bg-stone-100 rounded-full px-4 py-2 text-sm outline-none focus:ring-1 focus:ring-gold transition">
+                <button class="bg-gold text-white p-2 rounded-full shadow-md hover:bg-opacity-90 transition">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化 Lucide 圖標
+        lucide.createIcons();
+
+        // AI 聊天視窗切換
+        function toggleChat() {
+            const chat = document.getElementById('chat-window');
+            chat.classList.toggle('hidden');
+            if (!chat.classList.contains('hidden')) {
+                // 模擬捲動到底部
+                const content = document.getElementById('chat-content');
+                content.scrollTop = content.scrollHeight;
+            }
+        }
+
+        // 滾動時導航列變色
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+
+        // 簡單的 AI 對話模擬邏輯 (僅示範)
+        const input = document.querySelector('#chat-window input');
+        const sendBtn = document.querySelector('#chat-window button:last-child');
+        const chatContent = document.getElementById('chat-content');
+
+        function appendMessage(text, isUser = false) {
+            const div = document.createElement('div');
+            div.className = `flex gap-3 ${isUser ? 'flex-row-reverse' : ''}`;
+            div.innerHTML = `
+                <div class="w-8 h-8 ${isUser ? 'bg-gold' : 'bg-stone-200'} rounded-full flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="${isUser ? 'user' : 'bot'}" class="w-4 h-4 ${isUser ? 'text-white' : 'text-stone-600'}"></i>
+                </div>
+                <div class="${isUser ? 'bg-gold text-white rounded-tr-none' : 'bg-white text-stone-700 rounded-tl-none border border-stone-100'} p-3 rounded-2xl shadow-sm max-w-[80%]">
+                    ${text}
+                </div>
+            `;
+            chatContent.appendChild(div);
+            lucide.createIcons();
+            chatContent.scrollTop = chatContent.scrollHeight;
+        }
+
+        sendBtn.addEventListener('click', () => {
+            if (input.value.trim()) {
+                const msg = input.value;
+                appendMessage(msg, true);
+                input.value = '';
+                
+                // 模擬 AI 回覆
+                setTimeout(() => {
+                    appendMessage("這是一個非常專業的問題！正在為您檢索「三義木雕知識庫」... 肖楠木具有獨特的清涼香氣，且油脂含量高，確實非常適合放在玄關作為招財擺件。");
+                }, 1000);
+            }
+        });
+
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendBtn.click();
+        });
+    </script>
+</body>
+</html>
